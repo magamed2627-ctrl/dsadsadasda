@@ -1,0 +1,246 @@
+-- ============================
+--  KEY SYSTEM GUI
+--  Change VALID_KEYS and KEY_LINK below
+-- ============================
+
+local VALID_KEYS = {"DEMO-1234-ABCD-5678", "FREE-KEY1-TEST-0000"}
+local KEY_LINK   = "https://www.roblox.et/communities/935648853/unset"  -- CHANGE THIS
+
+-- Services
+local Players       = game:GetService("Players")
+local TweenService  = game:GetService("TweenService")
+local LocalPlayer   = Players.LocalPlayer
+local PlayerGui     = LocalPlayer:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "KeySystem"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = PlayerGui
+
+-- Main window
+local Window = Instance.new("Frame")
+Window.Name = "Window"
+Window.Size = UDim2.new(0, 420, 0, 280)
+Window.Position = UDim2.new(0.5, -210, 0.5, -140)
+Window.BackgroundColor3 = Color3.fromRGB(13, 13, 20)
+Window.BorderSizePixel = 0
+Window.Parent = ScreenGui
+Instance.new("UICorner", Window).CornerRadius = UDim.new(0, 14)
+Instance.new("UIStroke", Window).Color = Color3.fromRGB(40, 40, 60)
+
+-- Title bar
+local TitleBar = Instance.new("Frame")
+TitleBar.Size = UDim2.new(1, 0, 0, 38)
+TitleBar.BackgroundColor3 = Color3.fromRGB(17, 17, 31)
+TitleBar.BorderSizePixel = 0
+TitleBar.Parent = Window
+local TBC = Instance.new("UICorner", TitleBar)
+TBC.CornerRadius = UDim.new(0, 14)
+-- Fix bottom corners of titlebar
+local TitleFix = Instance.new("Frame")
+TitleFix.Size = UDim2.new(1, 0, 0, 14)
+TitleFix.Position = UDim2.new(0, 0, 1, -14)
+TitleFix.BackgroundColor3 = Color3.fromRGB(17, 17, 31)
+TitleFix.BorderSizePixel = 0
+TitleFix.Parent = TitleBar
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Text = "🔐  KeySystem v2"
+TitleLabel.Size = UDim2.new(1, -20, 1, 0)
+TitleLabel.Position = UDim2.new(0, 14, 0, 0)
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.TextColor3 = Color3.fromRGB(120, 120, 160)
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.Font = Enum.Font.GothamSemibold
+TitleLabel.TextSize = 13
+TitleLabel.Parent = TitleBar
+
+-- Body padding frame
+local Body = Instance.new("Frame")
+Body.Size = UDim2.new(1, -40, 1, -58)
+Body.Position = UDim2.new(0, 20, 0, 48)
+Body.BackgroundTransparency = 1
+Body.Parent = Window
+
+-- Subtitle
+local Sub = Instance.new("TextLabel")
+Sub.Text = "Enter your key to access the script"
+Sub.Size = UDim2.new(1, 0, 0, 20)
+Sub.BackgroundTransparency = 1
+Sub.TextColor3 = Color3.fromRGB(80, 80, 110)
+Sub.Font = Enum.Font.Gotham
+Sub.TextSize = 12
+Sub.TextXAlignment = Enum.TextXAlignment.Center
+Sub.Parent = Body
+
+-- Key input box
+local InputBox = Instance.new("TextBox")
+InputBox.PlaceholderText = "XXXX-XXXX-XXXX-XXXX"
+InputBox.Text = ""
+InputBox.Size = UDim2.new(1, 0, 0, 38)
+InputBox.Position = UDim2.new(0, 0, 0, 28)
+InputBox.BackgroundColor3 = Color3.fromRGB(10, 10, 20)
+InputBox.TextColor3 = Color3.fromRGB(190, 190, 230)
+InputBox.PlaceholderColor3 = Color3.fromRGB(50, 50, 74)
+InputBox.Font = Enum.Font.Code
+InputBox.TextSize = 14
+InputBox.ClearTextOnFocus = false
+InputBox.BorderSizePixel = 0
+InputBox.Parent = Body
+Instance.new("UICorner", InputBox).CornerRadius = UDim.new(0, 9)
+local IS = Instance.new("UIStroke", InputBox)
+IS.Color = Color3.fromRGB(35, 35, 55)
+IS.Thickness = 1
+
+-- Buttons row
+local BtnFrame = Instance.new("Frame")
+BtnFrame.Size = UDim2.new(1, 0, 0, 38)
+BtnFrame.Position = UDim2.new(0, 0, 0, 76)
+BtnFrame.BackgroundTransparency = 1
+BtnFrame.Parent = Body
+local BtnLayout = Instance.new("UIListLayout", BtnFrame)
+BtnLayout.FillDirection = Enum.FillDirection.Horizontal
+BtnLayout.Padding = UDim.new(0, 10)
+
+local function makeBtn(text, bgColor, textColor, parent)
+    local btn = Instance.new("TextButton")
+    btn.Text = text
+    btn.Size = UDim2.new(0.5, -5, 1, 0)
+    btn.BackgroundColor3 = bgColor
+    btn.TextColor3 = textColor
+    btn.Font = Enum.Font.GothamSemibold
+    btn.TextSize = 13
+    btn.BorderSizePixel = 0
+    btn.AutoButtonColor = false
+    btn.Parent = parent
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 9)
+    return btn
+end
+
+local CheckBtn = makeBtn("✔  Check Key",  Color3.fromRGB(50, 50, 170),  Color3.fromRGB(190, 190, 255), BtnFrame)
+local CopyBtn  = makeBtn("🔗  Copy Link", Color3.fromRGB(20, 45, 20),   Color3.fromRGB(100, 210, 100), BtnFrame)
+local CS = Instance.new("UIStroke", CopyBtn)
+CS.Color = Color3.fromRGB(30, 65, 30); CS.Thickness = 1
+
+-- Status bar
+local StatusBar = Instance.new("Frame")
+StatusBar.Size = UDim2.new(1, 0, 0, 36)
+StatusBar.Position = UDim2.new(0, 0, 0, 124)
+StatusBar.BackgroundColor3 = Color3.fromRGB(10, 10, 20)
+StatusBar.BorderSizePixel = 0
+StatusBar.Parent = Body
+Instance.new("UICorner", StatusBar).CornerRadius = UDim.new(0, 9)
+Instance.new("UIStroke", StatusBar).Color = Color3.fromRGB(26, 26, 46)
+
+local StatusDot = Instance.new("Frame")
+StatusDot.Size = UDim2.new(0, 8, 0, 8)
+StatusDot.Position = UDim2.new(0, 12, 0.5, -4)
+StatusDot.BackgroundColor3 = Color3.fromRGB(68, 68, 90)
+StatusDot.BorderSizePixel = 0
+StatusDot.Parent = StatusBar
+Instance.new("UICorner", StatusDot).CornerRadius = UDim.new(1, 0)
+
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Text = "Awaiting key input..."
+StatusLabel.Size = UDim2.new(1, -32, 1, 0)
+StatusLabel.Position = UDim2.new(0, 28, 0, 0)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.TextColor3 = Color3.fromRGB(80, 80, 110)
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+StatusLabel.Font = Enum.Font.Code
+StatusLabel.TextSize = 12
+StatusLabel.Parent = StatusBar
+
+-- Helper: set status
+local function setStatus(state, msg)
+    local colors = {
+        idle    = Color3.fromRGB(68, 68, 90),
+        ok      = Color3.fromRGB(40, 200, 64),
+        err     = Color3.fromRGB(255, 95, 87),
+        checking= Color3.fromRGB(254, 188, 46),
+    }
+    local textColors = {
+        idle    = Color3.fromRGB(80, 80, 110),
+        ok      = Color3.fromRGB(96, 224, 96),
+        err     = Color3.fromRGB(255, 120, 116),
+        checking= Color3.fromRGB(254, 200, 75),
+    }
+    TweenService:Create(StatusDot, TweenInfo.new(0.2), {BackgroundColor3 = colors[state]}):Play()
+    StatusLabel.TextColor3 = textColors[state]
+    StatusLabel.Text = msg
+end
+
+-- Check Key logic
+local function checkKey()
+    local val = string.upper(InputBox.Text)
+    if val == "" then
+        setStatus("err", "No key entered."); return
+    end
+    setStatus("checking", "Verifying key...")
+    task.wait(0.8)
+    local valid = false
+    for _, k in ipairs(VALID_KEYS) do
+        if val == k then valid = true; break end
+    end
+    if valid then
+        setStatus("ok", "Key valid! Access granted ✓")
+        -- >>> Put your script logic here <
+    else
+        setStatus("err", "Invalid key. Get one via Copy Link.")
+    end
+end
+
+-- Copy Link logic
+local function copyLink()
+    setclipboard(KEY_LINK)   -- works in most executors
+    setStatus("ok", "Link copied to clipboard!")
+    task.wait(2)
+    setStatus("idle", "Awaiting key input...")
+end
+
+-- Button hover effects
+for _, data in ipairs({
+    {CheckBtn, Color3.fromRGB(65, 65, 210), Color3.fromRGB(50, 50, 170)},
+    {CopyBtn,  Color3.fromRGB(28, 58, 28),  Color3.fromRGB(20, 45, 20)},
+}) do
+    local btn, hoverColor, normalColor = data[1], data[2], data[3]
+    btn.MouseEnter:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.15), {BackgroundColor3 = hoverColor}):Play()
+    end)
+    btn.MouseLeave:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.15), {BackgroundColor3 = normalColor}):Play()
+    end)
+end
+
+-- Button events
+CheckBtn.MouseButton1Click:Connect(checkKey)
+CopyBtn.MouseButton1Click:Connect(copyLink)
+InputBox.FocusLost:Connect(function(enter)
+    if enter then checkKey() end
+end)
+
+-- Draggable window
+local dragging, dragStart, startPos
+Window.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = Window.Position
+    end
+end)
+Window.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = input.Position - dragStart
+        Window.Position = UDim2.new(
+            startPos.X.Scale, startPos.X.Offset + delta.X,
+            startPos.Y.Scale, startPos.Y.Offset + delta.Y
+        )
+    end
+end)
